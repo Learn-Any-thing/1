@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnAnything | The Future of Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050505;
+            --electric-blue: #00d2ff;
+            --deep-blue: #003366;
+            --neon-glow: 0 0 15px rgba(0, 210, 255, 0.7);
+            --glass: rgba(0, 210, 255, 0.05);
+            --glass-border: rgba(0, 210, 255, 0.2);
+            --text-glow: 0 0 8px rgba(0, 210, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .futuristic {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--electric-blue);
+            text-shadow: var(--text-glow);
+        }
+
+        /* --- Background Particles --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            font-size: 0.9rem;
+            border: 1px solid var(--electric-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* --- Layout Containers --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 20px 30px;
+            background: rgba(0, 210, 255, 0.1);
+            border: 2px solid var(--electric-blue);
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            outline: none;
+            box-shadow: var(--neon-glow);
+            transition: 0.3s;
+        }
+
+        .search-bar:focus {
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.5);
+            background: rgba(0, 210, 255, 0.15);
+        }
+
+        /* --- Cards & Glassmorphism --- */
+        .card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--electric-blue);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- Buttons & Ripple --- */
+        .btn {
+            background: transparent;
+            border: 1px solid var(--electric-blue);
+            color: var(--electric-blue);
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--electric-blue);
+            color: black;
+            box-shadow: var(--neon-glow);
+        }
+
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            border-radius: 50%;
+            animation: ripple-effect 0.6s linear;
+        }
+
+        @keyframes ripple-effect {
+            from { width: 0; height: 0; opacity: 0.5; }
+            to { width: 500px; height: 500px; opacity: 0; }
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #111;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--deep-blue), var(--electric-blue));
+            box-shadow: var(--neon-glow);
+            transition: width 1s ease-in-out;
+        }
+
+        /* --- Lesson Page --- */
+        .lesson-header {
+            border-bottom: 2px solid var(--electric-blue);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chapter-list {
+            list-style: none;
+        }
+
+        .chapter-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--glass);
+            border-left: 4px solid var(--electric-blue);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chapter-item:hover {
+            background: rgba(0, 210, 255, 0.15);
+            padding-left: 25px;
+        }
+
+        /* --- Flashcards --- */
+        .flashcard {
+            perspective: 1000px;
+            width: 100%;
+            height: 200px;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid var(--electric-blue);
+            border-radius: 15px;
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: rgba(0, 50, 100, 0.8);
+        }
+
+        /* --- Quiz Section --- */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--electric-blue);
+        }
+
+        /* --- Leaderboard --- */
+        .leaderboard-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .gold { color: gold; }
+
+        /* --- Badge --- */
+        .badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--electric-blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            font-size: 0.7rem;
+            text-align: center;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-stats { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav>
+        <div class="logo futuristic" onclick="showView('home')">LearnAnything</div>
+        <div class="nav-links">
+            <span class="btn" style="border:none" onclick="showView('explore')">Explore</span>
+            <span class="btn" style="border:none" onclick="showView('leaderboard')">Rankings</span>
+            <span class="btn" style="border:none" onclick="showView('bookmarks')">Saved</span>
+        </div>
+        <div class="nav-stats">
+            <div class="stat-item">XP: <span id="user-xp">0</span></div>
+            <div class="stat-item">Level: <span id="user-level">1</span></div>
+            <div class="stat-item">🔥: <span id="user-streak">1</span></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- HOME VIEW -->
+        <section id="home" class="view active">
+            <div class="hero">
+                <h1>Master Any Subject</h1>
+                <p>Knowledge is light. Illuminate your path.</p>
+                <div class="search-container">
+                    <input type="text" id="main-search" class="search-bar" placeholder="What do you want to learn today? (e.g. Quantum Physics, Cooking, Coding...)">
+                </div>
+                <div class="category-pills">
+                    <button class="btn" onclick="searchTopic('Science')">Science</button>
+                    <button class="btn" onclick="searchTopic('History')">History</button>
+                    <button class="btn" onclick="searchTopic('Technology')">Technology</button>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 20px;">Your Progress</h2>
+            <div class="card" style="margin-bottom: 40px;">
+                <p id="level-label">Level 1 - Novice Learner</p>
+                <div class="progress-container">
+                    <div id="xp-bar" class="progress-bar" style="width: 10%"></div>
+                </div>
+                <div id="badge-container">
+                    <!-- Badges injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPLORE VIEW -->
+        <section id="explore" class="view">
+            <h1 style="margin-bottom: 30px;">Explore Categories</h1>
+            <div class="grid" id="explore-grid">
+                <!-- Category cards injected here -->
+            </div>
+        </section>
+
+        <!-- LESSON VIEW -->
+        <section id="lesson" class="view">
+            <div id="lesson-content">
+                <!-- Dynamic lesson content -->
+            </div>
+        </section>
+
+        <!-- LEADERBOARD VIEW -->
+        <section id="leaderboard" class="view">
+            <h1>Global Leaderboard</h1>
+            <div class="card" id="leaderboard-list">
+                <!-- Leaderboard data -->
+            </div>
+        </section>
+
+        <!-- BOOKMARKS VIEW -->
+        <section id="bookmarks" class="view">
+            <h1>Your Saved Lessons</h1>
+            <div class="grid" id="bookmarks-grid">
+                <!-- Saved items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /** DATA STORE **/
+        const TOPICS_DATA = {
+            "science": {
+                title: "Advanced Science",
+                chapters: [
+                    { t: "The Laws of Physics", c: "Physics is the natural science that studies matter, its fundamental constituents, its motion and behavior through space and time, and the related entities of energy and force." },
+                    { t: "Biological Systems", c: "Exploring the complexity of life from cellular structures to global ecosystems and the DNA that binds all living things." },
+                    { t: "Chemistry: Matter & Change", c: "Understanding how substances interact, combine, and change to form new substances. The periodic table is the map of the universe." },
+                    { t: "Astrophysics", c: "Beyond our world lies the cosmos. Black holes, neutron stars, and the expanding fabric of space-time itself." },
+                    { t: "Quantum Mechanics", c: "The strange reality of the very small. Where particles exist in two places at once until observed." }
+                ],
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                quiz: [
+                    { q: "What is the speed of light?", a: ["300,000 km/s", "150,000 km/s", "1,000,000 km/s"], correct: 0 },
+                    { q: "What is the powerhouse of the cell?", a: ["Nucleus", "Mitochondria", "Ribosome"], correct: 1 }
+                ]
+            },
+            "technology": {
+                title: "Digital Evolution",
+                chapters: [
+                    { t: "Artificial Intelligence", c: "The simulation of human intelligence processes by machines, especially computer systems." },
+                    { t: "Blockchain & Web3", c: "Decentralized ledgers that are changing the way we handle value and trust on the internet." },
+                    { t: "Cybersecurity", c: "The practice of protecting systems, networks, and programs from digital attacks." },
+                    { t: "Quantum Computing", c: "Computers that leverage quantum bits to solve problems humanly impossible for binary computers." },
+                    { t: "Space Exploration Tech", c: "Reusable rockets and Mars colonization plans that are making us a multi-planetary species." }
+                ],
+                video: "https://www.youtube.com/embed/zL2v2VvNfD8",
+                quiz: [
+                    { q: "What does AI stand for?", a: ["Auto Intel", "Artificial Intelligence", "Actual Info"], correct: 1 }
+                ]
+            }
+        };
+
+        const CATEGORIES = ["Science", "Math", "History", "Technology", "Art", "Music", "Philosophy", "Cooking"];
+        
+        /** STATE **/
+        let userState = {
+            xp: 0,
+            level: 1,
+            streak: 1,
+            bookmarks: [],
+            completedLessons: []
+        };
+
+        /** INITIALIZATION **/
+        window.onload = () => {
+            initParticles();
+            loadState();
+            renderExplore();
+            updateUI();
+            
+            // Search listener
+            document.getElementById('main-search').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchTopic(e.target.value);
+            });
+
+            // Global ripple effect
+            document.addEventListener('mousedown', createRipple);
+        };
+
+        /** CORE FUNCTIONS **/
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function searchTopic(query) {
+            if (!query) return;
+            const topicKey = query.toLowerCase().trim();
+            
+            // Generate content if not found
+            let data = TOPICS_DATA[topicKey];
+            if (!data) {
+                data = {
+                    title: query.toUpperCase(),
+                    chapters: [
+                        { t: `Introduction to ${query}`, c: `${query} is a fascinating subject that spans across various domains of human knowledge.` },
+                        { t: `The Fundamentals`, c: `To master ${query}, one must first understand the core principles and underlying structures.` },
+                        { t: `Historical Context`, c: `The evolution of ${query} over the centuries has shaped how we perceive it today.` },
+                        { t: `Modern Applications`, c: `In the current era, ${query} plays a vital role in solving complex real-world problems.` },
+                        { t: `Future Horizons`, c: `The next decade promises radical breakthroughs in the field of ${query}.` }
+                    ],
+                    video: "https://www.youtube.com/embed/zL2v2VvNfD8",
+                    quiz: [
+                        { q: `What is a primary element of ${query}?`, a: ["Innovation", "Entropy", "Stagnation"], correct: 0 }
+                    ]
+                };
+            }
+            renderLesson(data);
+        }
+
+        function renderLesson(data) {
+            const container = document.getElementById('lesson-content');
+            container.innerHTML = `
+                <div class="lesson-header">
+                    <h1 class="futuristic">${data.title}</h1>
+                    <button class="btn" onclick="toggleBookmark('${data.title}')">🔖 Save Lesson</button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+                    <div>
+                        <div id="chapter-viewer" class="card" style="margin-bottom: 20px; min-height: 300px;">
+                            <h3 id="chapter-title">${data.chapters[0].t}</h3>
+                            <p id="chapter-body" style="margin-top:20px; line-height:1.6; color: #ccc;">${data.chapters[0].c}</p>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 20px;">
+                            <h3>Flashcard (Concept Reinforcement)</h3>
+                            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                                <div class="flashcard-inner">
+                                    <div class="flashcard-front">What is the core takeaway of Chapter 1?</div>
+                                    <div class="flashcard-back">${data.chapters[0].c.substring(0, 100)}...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Chapters</h3>
+                        <ul class="chapter-list">
+                            ${data.chapters.map((ch, i) => `
+                                <li class="chapter-item" onclick="viewChapter('${ch.t.replace(/'/g, "\\'")}', '${ch.c.replace(/'/g, "\\'")}')">
+                                    ${i+1}. ${ch.t}
+                                </li>
+                            `).join('')}
+                        </ul>
+                        
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>Quick Quiz</h3>
+                            <div id="quiz-box">
+                                <p>${data.quiz[0].q}</p>
+                                ${data.quiz[0].a.map((ans, i) => `
+                                    <button class="quiz-option" onclick="checkQuiz(${i}, ${data.quiz[0].correct}, this)">${ans}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>Video Lecture</h3>
+                            <iframe width="100%" height="150" src="${data.video}" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            `;
+            showView('lesson');
+        }
+
+        function viewChapter(title, content) {
+            document.getElementById('chapter-title').innerText = title;
+            document.getElementById('chapter-body').innerText = content;
+            addXP(5);
+        }
+
+        function checkQuiz(selected, correct, el) {
+            if (selected === correct) {
+                el.style.borderColor = "#00ff88";
+                el.style.background = "rgba(0, 255, 136, 0.1)";
+                addXP(50);
+                alert("Correct! +50 XP");
+            } else {
+                el.style.borderColor = "#ff4444";
+                alert("Try again!");
+            }
+        }
+
+        /** PROGRESSION SYSTEM **/
+        function addXP(amount) {
+            userState.xp += amount;
+            if (userState.xp >= userState.level * 200) {
+                userState.level++;
+                alert(`LEVEL UP! You are now Level ${userState.level}`);
+            }
+            updateUI();
+            saveState();
+        }
+
+        function updateUI() {
+            document.getElementById('user-xp').innerText = userState.xp;
+            document.getElementById('user-level').innerText = userState.level;
+            document.getElementById('user-streak').innerText = userState.streak;
+            
+            const xpTowardsNext = userState.xp % (userState.level * 200);
+            const percent = (xpTowardsNext / (userState.level * 200)) * 100;
+            document.getElementById('xp-bar').style.width = percent + "%";
+            
+            // Update Badges
+            const bc = document.getElementById('badge-container');
+            bc.innerHTML = '';
+            if (userState.xp > 100) bc.innerHTML += `<div class="badge">EAGER<br>LEARNER</div>`;
+            if (userState.level > 2) bc.innerHTML += `<div class="badge">BRAINY<br>LVL 2</div>`;
+            if (userState.streak > 0) bc.innerHTML += `<div class="badge">STREAK<br>ACTIVE</div>`;
+
+            renderLeaderboard();
+        }
+
+        /** PAGE RENDERING **/
+        function renderExplore() {
+            const grid = document.getElementById('explore-grid');
+            grid.innerHTML = CATEGORIES.map(cat => `
+                <div class="card" onclick="searchTopic('${cat}')">
+                    <h3 class="futuristic">${cat}</h3>
+                    <p>Dive deep into ${cat} and master the fundamentals.</p>
+                    <div class="progress-container"><div class="progress-bar" style="width: ${Math.random()*100}%"></div></div>
+                    <button class="btn" style="width:100%">Start Learning</button>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard() {
+            const lb = document.getElementById('leaderboard-list');
+            const players = [
+                { name: "CyberSage", xp: 12450 },
+                { name: "NeonWizard", xp: 10200 },
+                { name: "You", xp: userState.xp },
+                { name: "DataDrifter", xp: 8500 },
+                { name: "FluxLearner", xp: 5400 }
+            ].sort((a,b) => b.xp - a.xp);
+
+            lb.innerHTML = players.map((p, i) => `
+                <div class="leaderboard-row ${p.name === 'You' ? 'gold' : ''}">
+                    <span>#${i+1} ${p.name}</span>
+                    <span>${p.xp} XP</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleBookmark(title) {
+            if (!userState.bookmarks.includes(title)) {
+                userState.bookmarks.push(title);
+                alert("Lesson saved!");
+                renderBookmarks();
+            }
+        }
+
+        function renderBookmarks() {
+            const grid = document.getElementById('bookmarks-grid');
+            if (userState.bookmarks.length === 0) {
+                grid.innerHTML = "<p>No saved lessons yet.</p>";
+                return;
+            }
+            grid.innerHTML = userState.bookmarks.map(b => `
+                <div class="card" onclick="searchTopic('${b}')">
+                    <h3>${b}</h3>
+                    <button class="btn">Resume</button>
+                </div>
+            `).join('');
+        }
+
+        /** UTILITIES **/
+        function saveState() {
+            localStorage.setItem('learnAnything_state', JSON.stringify(userState));
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('learnAnything_state');
+            if (saved) {
+                userState = JSON.parse(saved);
+                renderBookmarks();
+            }
+        }
+
+        function createRipple(e) {
+            const btn = e.target.closest('.btn');
+            if (!btn) return;
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            btn.appendChild(ripple);
+            const x = e.clientX - btn.getBoundingClientRect().left;
+            const y = e.clientY - btn.getBoundingClientRect().top;
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        /** BACKGROUND ANIMATION **/
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    res: Math.random() * 2 + 1,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "rgba(0, 210, 255, 0.3)";
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.res, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
